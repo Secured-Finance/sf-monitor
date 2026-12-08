@@ -17,6 +17,11 @@ on:
           - staging
           - production
 
+# packages: read lets GITHUB_TOKEN install @secured-finance/contracts.
+permissions:
+  contents: read
+  packages: read
+
 env:
   PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
   GKE_CLUSTER: ${{ vars.GKE_CLUSTER_NAME }}
@@ -25,7 +30,7 @@ env:
   IMAGE: sf-monitor
   REGISTRY: ${{ vars.GCP_REGISTRY }}
   REPOSITORY: ${{ vars.GCP_REPOSITORY }}
-  NPM_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }}
+  NPM_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   # Needed at build time (not just runtime) now - block-unit-price/itayose resolve
   # their watched addresses via a live RPC call inside `npm run generate`, which runs
   # during `docker build` (see Dockerfile). Same secrets already used below for the
