@@ -20,6 +20,7 @@ jobs:
           client-id: ${{ secrets.MACHINE_USER_CLIENT_ID }}
           private-key: ${{ secrets.MACHINE_USER_PRIVATE_KEY }}
           permission-contents: write
+          permission-workflows: write
 
       - uses: actions/checkout@v4
         with:
