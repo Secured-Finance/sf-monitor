@@ -7,8 +7,9 @@ WORKDIR /build
 COPY package.json package-lock.json .npmrc tsconfig.json ./
 COPY tools/ ./tools/
 COPY config/ ./config/
+# --ignore-scripts: no dependency install script gets to run while the token is in env.
 RUN --mount=type=secret,id=npm_auth_token,env=NPM_AUTH_TOKEN \
-    npm ci
+    npm ci --ignore-scripts
 # block-unit-price/itayose resolve their watched addresses via a live RPC call at
 # generate time (tools/concerns/lending-market-addresses.ts) - the generator has never
 # needed RPC access before this, so these are passed the same way npm_auth_token is:
